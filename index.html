@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>非典型力量｜功能性精神病態互動研究</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E121A;
+    --bg-2:#0A0D14;
+    --panel:#161C27;
+    --panel-2:#1B2330;
+    --ink:#E9EDF3;
+    --ink-2:#C2CAD6;
+    --muted:#838E9F;
+    --hair:#2A3340;
+    --coral:#F36573;
+    --coral-d:#D6485B;
+    --coral-l:#FF8591;
+    --coral-soft:rgba(243,101,115,.13);
+    --green:#46C98B;
+    --amber:#E0A23C;
+    --serif:"Noto Serif TC",Georgia,serif;
+    --sans:"Noto Sans TC",system-ui,-apple-system,sans-serif;
+    --mono:"DM Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:22px 22px}
+
+  /* ---------- masthead ---------- */
+  .top{background:linear-gradient(180deg,rgba(243,101,115,.06),transparent 60%),var(--bg-2);
+    border-bottom:1px solid var(--hair);padding:30px 32px 0}
+  .top-inner{max-width:1160px;margin:0 auto}
+  .brandline{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+  .logo{width:30px;height:30px;border-radius:8px;background:var(--coral);color:#fff;font-weight:900;
+    display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:16px}
+  .brandline .bn{font-family:var(--mono);font-size:13px;letter-spacing:.28em;color:var(--ink-2)}
+  .hero{text-align:center;padding:8px 0 30px}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.34em;color:var(--coral);margin:0 0 16px}
+  h1.title{font-family:var(--serif);font-weight:900;font-size:60px;line-height:1.04;margin:0;letter-spacing:-.01em}
+  h1.title .c{color:var(--coral);display:block}
+  .hero p{max-width:680px;margin:18px auto 0;color:var(--ink-2);font-size:16.5px}
+  .tags{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+  .tag{font-size:12.5px;color:var(--ink-2);background:var(--panel);border:1px solid var(--hair);
+    padding:7px 14px;border-radius:999px}
+  .tag b{color:var(--coral)}
+  /* tabs */
+  .tabs{display:flex;gap:4px;margin-top:30px;overflow-x:auto}
+  .tab{flex-shrink:0;background:transparent;border:none;cursor:pointer;color:var(--muted);
+    font-family:var(--sans);font-size:15px;font-weight:700;padding:14px 20px;border-radius:10px 10px 0 0;
+    display:flex;align-items:center;gap:9px;white-space:nowrap;transition:.18s;border-bottom:2px solid transparent}
+  .tab .n{font-family:var(--mono);font-size:12px;opacity:.7}
+  .tab:hover{color:var(--ink)}
+  .tab.active{background:var(--bg);color:var(--coral);border-bottom-color:var(--coral)}
+  .tab.active .n{color:var(--ink);opacity:1}
+
+  /* ---------- body ---------- */
+  .wrap{max-width:1160px;margin:0 auto;padding:38px 32px 90px}
+  .panel{display:none;animation:fade .35s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .phead{margin:0 0 22px}
+  .phead .tagline{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--coral);
+    text-transform:uppercase;margin:0 0 10px}
+  .phead h2{font-family:var(--serif);font-weight:900;font-size:32px;line-height:1.2;margin:0}
+  .intro{max-width:800px;color:var(--ink-2);font-size:16px;margin:0 0 24px}
+  em.k{font-style:normal;color:var(--coral-l);font-weight:700}
+
+  .card{background:var(--panel);border:1px solid var(--hair);border-radius:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  @media(max-width:840px){.grid2{grid-template-columns:1fr}}
+
+  /* sections */
+  .sect{background:var(--panel);border:1px solid var(--hair);border-left:3px solid var(--coral);
+    border-radius:14px;padding:20px 22px;margin-bottom:14px}
+  .sect h3{font-family:var(--serif);font-size:19px;margin:0 0 8px;color:var(--ink)}
+  .sect p{margin:0;font-size:15px;color:var(--ink-2)}
+
+  /* mixing desk */
+  .desk{padding:24px}
+  .desk h3{font-family:var(--serif);font-size:20px;margin:0 0 4px}
+  .desk .hint{font-size:13px;color:var(--muted);margin:0 0 20px}
+  .dial{margin-bottom:16px}
+  .dial .dtop{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px}
+  .dial .dtop .nm b{color:var(--ink)}
+  .dial .dtop .nm span{color:var(--muted);font-size:12px;margin-left:6px}
+  .dial .dtop .v{font-family:var(--mono);color:var(--coral);font-weight:500}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:5px;
+    background:var(--hair);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+    background:var(--coral);cursor:pointer;border:3px solid var(--panel);box-shadow:0 0 0 1px var(--coral)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--coral);
+    cursor:pointer;border:3px solid var(--panel)}
+  .readout{padding:24px;position:sticky;top:16px}
+  .readout h3{font-family:var(--serif);font-size:18px;margin:0 0 14px}
+  .gauge{height:8px;border-radius:6px;background:var(--hair);overflow:hidden;margin:0 0 6px}
+  .gauge i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--amber),var(--coral));
+    width:50%;transition:width .25s}
+  .gauge-lab{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:18px}
+  .verdict{border-radius:12px;padding:16px;font-size:14.5px;line-height:1.7;border:1px solid var(--hair)}
+  .verdict.elite{background:var(--coral-soft);border-color:var(--coral)}
+  .verdict.danger{background:rgba(224,76,76,.12);border-color:#e04c4c}
+  .verdict.low{background:rgba(131,142,159,.12)}
+  .scen{margin-top:14px;display:grid;gap:9px}
+  .scen .s{font-size:13px;color:var(--ink-2);background:var(--panel-2);border-radius:9px;padding:10px 12px;
+    border-left:2px solid var(--coral)}
+  .scen .none{font-size:12.5px;color:var(--muted);font-style:italic}
+
+  /* dial table */
+  .dtable{margin-top:26px;overflow-x:auto;border:1px solid var(--hair);border-radius:14px}
+  .dtable table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
+  .dtable th,.dtable td{text-align:left;padding:12px 15px;border-bottom:1px solid var(--hair);vertical-align:top}
+  .dtable tr:last-child td{border-bottom:none}
+  .dtable thead th{background:var(--panel-2);color:var(--ink);font-size:12.5px;font-weight:700}
+  .dtable thead th:nth-child(3){color:var(--muted)}
+  .dtable thead th:last-child{color:var(--coral)}
+  .dtable td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+  .dtable td.lo{color:var(--muted)}
+  .dtable td.hi{color:var(--coral-l)}
+  .dtable tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+
+  /* chart */
+  .chart-card{padding:22px}
+  .chart-card h3{font-family:var(--serif);font-size:17px;margin:0 0 4px}
+  .chart-card .cap{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+  .chart-box{position:relative;width:100%;height:280px}
+
+  /* EEG simulator */
+  .eeg-card{padding:24px;margin-bottom:20px}
+  .eeg-card h3{font-family:var(--serif);font-size:18px;margin:0 0 4px}
+  .eeg-card .cap{font-size:12.5px;color:var(--muted);margin:0 0 16px}
+  .eeg-wrap{background:var(--bg-2);border:1px solid var(--hair);border-radius:12px;overflow:hidden}
+  #eeg{display:block;width:100%;height:170px}
+  .eeg-readout{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+  .eeg-band{font-family:var(--mono);font-size:12.5px;color:var(--coral)}
+  .eeg-hr{font-size:14px;color:var(--ink-2);font-weight:700}
+
+  /* stat */
+  .statrow{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+  .stat{flex:1;min-width:150px;background:var(--panel);border:1px solid var(--hair);border-top:3px solid var(--coral);
+    border-radius:14px;padding:18px 20px}
+  .stat .big{font-family:var(--serif);font-weight:900;font-size:34px;color:var(--coral);line-height:1}
+  .stat .lab{font-size:13px;color:var(--ink-2);margin-top:7px;line-height:1.5}
+
+  /* callout */
+  .callout{background:var(--panel-2);border:1px solid var(--hair);border-radius:14px;padding:18px 20px;
+    margin-bottom:14px;display:flex;gap:14px;align-items:flex-start}
+  .callout .ic{font-size:22px;flex-shrink:0}
+  .callout h4{margin:0 0 5px;font-family:var(--serif);font-size:16px;color:var(--ink)}
+  .callout p{margin:0;font-size:14px;color:var(--ink-2)}
+
+  /* trolley interactive */
+  .choice{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+  .cbtn{background:var(--panel-2);border:1px solid var(--hair);color:var(--ink);cursor:pointer;
+    border-radius:10px;padding:12px 18px;font-family:var(--sans);font-size:14px;font-weight:700;transition:.18s}
+  .cbtn:hover{border-color:var(--coral);color:var(--coral)}
+  .cbtn.on{background:var(--coral-soft);border-color:var(--coral);color:var(--coral-l)}
+  .reveal{border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.7;border:1px solid var(--hair);
+    background:var(--panel-2);color:var(--ink-2);min-height:20px}
+
+  /* self-control mediator */
+  .med-out{border-radius:12px;padding:18px 20px;border:1px solid var(--hair);margin-top:16px;transition:.25s}
+  .med-out.pro{background:var(--coral-soft);border-color:var(--coral)}
+  .med-out.anti{background:rgba(224,76,76,.12);border-color:#e04c4c}
+  .med-out.mid{background:var(--panel-2)}
+  .med-out .t{font-family:var(--serif);font-size:17px;margin:0 0 6px;color:var(--ink)}
+  .med-out p{margin:0;font-size:14px;color:var(--ink-2)}
+
+  /* seven wins */
+  .wins{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+  .win{background:var(--panel);border:1px solid var(--hair);border-radius:12px;padding:14px;cursor:pointer;
+    transition:.18s;text-align:left}
+  .win:hover{border-color:var(--coral);transform:translateY(-2px)}
+  .win.on{background:var(--coral-soft);border-color:var(--coral)}
+  .win .wn{font-family:var(--mono);font-size:11px;color:var(--coral)}
+  .win h5{margin:5px 0 0;font-size:15px;color:var(--ink)}
+  .win-detail{background:var(--panel-2);border:1px solid var(--hair);border-left:3px solid var(--coral);
+    border-radius:12px;padding:18px 20px}
+  .win-detail .wl{font-family:var(--mono);font-size:11px;color:var(--coral);letter-spacing:.1em}
+  .win-detail h4{margin:6px 0 8px;font-family:var(--serif);font-size:19px;color:var(--ink)}
+  .win-detail .core{font-size:14px;color:var(--ink-2);margin:0 0 12px}
+  .win-detail .ex{font-size:13.5px;color:var(--ink);background:var(--panel);border-radius:9px;padding:12px 14px;line-height:1.7}
+  .win-detail .ex b{color:var(--coral-l)}
+
+  .disclaimer{max-width:1160px;margin:0 auto;padding:0 32px 50px}
+  .disclaimer .box{background:var(--panel-2);border:1px solid var(--hair);border-radius:12px;padding:16px 20px;
+    font-size:12.5px;color:var(--muted);line-height:1.7}
+  footer{max-width:1160px;margin:0 auto;padding:20px 32px 40px;font-family:var(--mono);font-size:11px;
+    color:var(--muted)}
+
+  @media(max-width:600px){h1.title{font-size:40px}.phead h2{font-size:25px}.readout{position:static}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brandline"><span class="logo">ψ</span><span class="bn">PSYCHOPATH STRENGTH · 功能性精神病態</span></div>
+    <div class="hero">
+      <p class="kicker">Kevin Dutton · The Wisdom of Psychopaths</p>
+      <h1 class="title">解鎖你的<span class="c">非典型力量</span></h1>
+      <p>凱文·達頓的研究：精神病態不是非黑即白的診斷，而是一組可被精準調校的人格旋鈕。學會控制它們，你就獲得不受情緒束縛的執行力。</p>
+      <div class="tags"><span class="tag"><b>#</b>功能性精神病態</span><span class="tag"><b>#</b>大膽特質</span><span class="tag"><b>#</b>情緒解耦</span></div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-target="m1"><span class="n">01</span>人格混音台</button>
+      <button class="tab" data-target="m2"><span class="n">02</span>神經機制</button>
+      <button class="tab" data-target="m3"><span class="n">03</span>演化賽局</button>
+      <button class="tab" data-target="m4"><span class="n">04</span>三元模型</button>
+      <button class="tab" data-target="m5"><span class="n">05</span>實踐指南</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== M1 混音台 ===== -->
+  <section class="panel active" id="m1">
+    <div class="phead">
+      <p class="tagline">The Mixing Desk</p>
+      <h2>一、人格混音台：把暗黑特質調成精英力量</h2>
+    </div>
+    <p class="intro">達頓用「音響混音台」比喻：把所有旋鈕推到最大，你是衝動無情的罪犯；但若能依情境<em class="k">精準調校</em>——外科手術時調高「無情＋專注」、談判時調高「魅力＋無畏」——同樣的特質就轉成超越常人的卓越表現。精神病態者通常在親和性、盡責性極低，外向性、開放性極高，排除了焦慮與自我懷疑。</p>
+
+    <div class="grid2">
+      <div class="card desk">
+        <h3>特質旋鈕調校</h3>
+        <p class="hint">拉動滑桿，右側即時判讀這組設定會把你變成什麼。</p>
+        <div id="dials"></div>
+      </div>
+      <div class="card readout">
+        <h3>目前調校狀態</h3>
+        <div class="gauge"><i id="gaugeFill"></i></div>
+        <div class="gauge-lab"><span>壓抑 / 優柔</span><span>精準調校</span><span>失控 / 破壞</span></div>
+        <div class="verdict elite" id="verdict"></div>
+        <div class="scen" id="scen"></div>
+      </div>
+    </div>
+
+    <div class="dtable">
+      <table>
+        <thead><tr><th>旋鈕</th><th>心理定義</th><th>調低之表現</th><th>精度調高之優勢</th></tr></thead>
+        <tbody id="dtableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== M2 神經機制 ===== -->
+  <section class="panel" id="m2">
+    <div class="phead">
+      <p class="tagline">Neurocognition</p>
+      <h2>二、神經機制：當大腦在壓力中「沉睡」</h2>
+    </div>
+    <p class="intro">功能性精神病態者的杏仁核（恐懼中樞）體積小、活性低，對威脅與懲罰極不敏感；同時前額葉發達，能把「不帶情緒的冷靜」轉成精確的工具性專注。最驚人的是 θ 腦波——本該出現在睏倦、冥想的低覺醒波，他們在清醒甚至興奮時仍持續釋放，形同<em class="k">「清醒時大腦在沉睡」</em>。</p>
+
+    <div class="card eeg-card">
+      <h3>🧠 危機當下的腦波即時模擬</h3>
+      <p class="cap">同樣面臨重大危機，兩種大腦的電波天差地遠。切換看看波形怎麼動。</p>
+      <div class="choice">
+        <button class="cbtn on" data-eeg="normal">普通人（β 波 · 警覺飆升）</button>
+        <button class="cbtn" data-eeg="psycho">精神病態者（θ 波 · 清醒卻平靜）</button>
+      </div>
+      <div class="eeg-wrap"><canvas id="eeg"></canvas></div>
+      <div class="eeg-readout"><span class="eeg-band" id="eegBand"></span><span class="eeg-hr" id="eegHr"></span></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card chart-card">
+        <h3>危機時的生理反應</h3>
+        <p class="cap">普通人被高頻 β 波主導、心跳飆升；精神病態者維持平靜，反應扁平化。</p>
+        <div class="chart-box"><canvas id="chartStress"></canvas></div>
+      </div>
+      <div class="card chart-card">
+        <h3>詞彙決策任務：情感與認知解耦</h3>
+        <p class="cap">普通人辨識「癌症」等情感詞明顯更快；精神病態者對情感詞與中性詞速度一致。</p>
+        <div class="chart-box"><canvas id="chartLexical"></canvas></div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="callout"><span class="ic">🧘</span><div><h4>與禪宗的科學交集</h4><p>面對突如其來的巨大爆炸聲，普通人產生強烈驚嚇反應；禪修大師能把自我與噪音「解耦」、反應極低。差別在於：修行者是後天訓練主動抑制杏仁核，精神病態者則是<em class="k">天生</em>具備這種惰性的神經構造。</p></div></div>
+      <div class="callout"><span class="ic">🎢</span><div><h4>低覺醒 → 尋求刺激</h4><p>因為日常基底覺醒太低、容易無聊空虛，他們必須靠高風險、高刺激的行為「喚醒」多巴胺獎賞迴路——這正是他們在投資決策與極限運動中風險耐受極高的原因。</p></div></div>
+    </div>
+  </section>
+
+  <!-- ===== M3 演化賽局 ===== -->
+  <section class="panel" id="m3">
+    <div class="phead">
+      <p class="tagline">Evolution &amp; Game Theory</p>
+      <h2>三、演化與社會賽局：雙刃劍的生存優勢</h2>
+    </div>
+    <p class="intro">精神病態是典型的<em class="k">「短生命史策略」</em>：在不穩定環境中追求即時回報、加速基因傳播。在賽局裡，只要這類「暗黑個體」維持在極低比例（臨床約 1%），就能寄生於誠實合作者構成的社會信用體系，攫取超額利益。</p>
+
+    <div class="statrow">
+      <div class="stat"><div class="big">~1%</div><div class="lab">一般人口中臨床精神病態的比例——低到足以寄生、不被系統淘汰。</div></div>
+      <div class="stat"><div class="big">♀ &gt; ♂</div><div class="lab">女性繁衍成本高，演化出更敏銳的「精神病態雷達」與情緒識別力。</div></div>
+    </div>
+
+    <div class="callout"><span class="ic">🧥</span><div><h4>冷同理心：步態裡的獵物識別</h4><p>在「盯哨大衣」實驗中，精神病態者只看行人走路的步態（步幅、重心、擺臂），就能以遠高於常人的準確率指出誰較順從、誰曾受害。這是一種高度工具化的「冷同理心」——讀得懂線索，卻不共鳴。</p></div></div>
+
+    <div class="card" style="padding:24px;margin-top:6px">
+      <h3 style="font-family:var(--serif);font-size:19px;margin:0 0 4px">電車難題：道德腦的開與關</h3>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 16px">選一個情境，看普通人與精神病態者的大腦如何反應。</p>
+      <div class="choice">
+        <button class="cbtn on" data-troll="impersonal">① 拉控制桿，分流電車（不需動手碰人）</button>
+        <button class="cbtn" data-troll="personal">② 親手把天橋上的人推下軌道</button>
+      </div>
+      <div class="reveal" id="trollOut"></div>
+    </div>
+
+    <div class="callout" style="margin-top:14px"><span class="ic">🚤</span><div><h4>「威廉·布朗號」救生艇困境</h4><p>僅能載七人的救生艇擠進三十餘人、即將傾覆。決策者必須把十四名男性拋入海中才能保全婦孺。對多數有強烈共感的人，親手執行會造成永久創傷；對功能性精神病態者，這種純粹算計反而是避免集體毀滅的唯一路徑。「不敏感的最大價值，是讓你在別人因焦慮失眠時安然入睡。」</p></div></div>
+  </section>
+
+  <!-- ===== M4 三元模型 ===== -->
+  <section class="panel" id="m4">
+    <div class="phead">
+      <p class="tagline">Triarchic Model</p>
+      <h2>四、三元模型：大膽、去抑制與刻薄</h2>
+    </div>
+    <p class="intro">主流人格心理學把精神病態拆成三個維度。其中只有<em class="k">「大膽」</em>與成功、高社經地位正相關；「去抑制」與「刻薄」則一律導向衝突與失敗。決定走向哪邊的關鍵中介，是<em class="k">自我控制</em>。</p>
+
+    <div class="grid2">
+      <div class="card chart-card">
+        <h3>三維度 × 與「成功」的相關性</h3>
+        <p class="cap">大膽是唯一的自適應維度；去抑制與刻薄都拖垮人生。</p>
+        <div class="chart-box"><canvas id="chartTri"></canvas></div>
+      </div>
+      <div class="card desk">
+        <h3>自我控制：精英與失控的開關</h3>
+        <p class="hint">假設此人「大膽」特質很高。拉動自我控制，看結果如何翻轉。</p>
+        <div class="dial">
+          <div class="dtop"><span class="nm"><b>自我控制 Self-Control</b></span><span class="v"><b id="scVal">55</b>%</span></div>
+          <input type="range" id="scSlider" min="0" max="100" value="55">
+        </div>
+        <div class="med-out mid" id="medOut"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px">
+      <div class="phead" style="margin-bottom:14px"><h2 style="font-size:22px">穿西裝的蛇：組織精神病態</h2></div>
+      <div class="statrow">
+        <div class="stat"><div class="big">3.5%</div><div class="lab">企業執行長中符合臨床精神病態標準的比例。</div></div>
+        <div class="stat"><div class="big">1%</div><div class="lab">一般人口的比例——CEO 階層高出 3 倍以上。</div></div>
+        <div class="stat"><div class="big">2007</div><div class="lab">「組織精神病態」的短期功利與高風險操作，被視為全球金融危機核心誘因之一。</div></div>
+      </div>
+      <div class="callout"><span class="ic">⚠️</span><div><h4>惡性領導者對組織的系統性破壞</h4><p>善於拉攏上位、打壓下屬，製造內部分裂與霸凌；培訓、獎勵、支持顯著減少，職場毒化；員工滿意度與留任率斷崖下跌、核心骨幹集體出走。他們只追求能換成私利的短期績效，傾向規避法規紅線。</p></div></div>
+    </div>
+  </section>
+
+  <!-- ===== M5 實踐指南 ===== -->
+  <section class="panel" id="m5">
+    <div class="phead">
+      <p class="tagline">Seven Deadly Wins</p>
+      <h2>五、實踐指南：七大必勝特質</h2>
+    </div>
+    <p class="intro">達頓與前 SAS 戰鬥英雄安迪·麥克納布把精神病態特質精煉成七項可日常訓練的原則。核心是區分<em class="k">「惡性」</em>（傷害他人）與<em class="k">「優質」</em>精神病態（在法律與道德邊界內，調校旋鈕激發潛能）。點下方卡片看練習法。</p>
+
+    <div class="wins" id="wins"></div>
+    <div class="win-detail" id="winDetail"></div>
+
+    <div style="margin-top:24px">
+      <div class="callout"><span class="ic">🐑</span><div><h4>思維實驗 · 牧羊男孩</h4><p>敵後偵察被無辜男孩目擊：放他走可能全隊被圍剿，動手則是侵害無辜。普通人陷入「分析癱瘓」，優質精神病態者則跳脫情緒、以「損害最小化」果斷決策。</p></div></div>
+      <div class="callout"><span class="ic">🚏</span><div><h4>思維實驗 · 暴風雨夜的公車站</h4><p>車上只剩一個位，站牌下有急需送醫的老太太、救過你的老友、夢想多年的完美情人。跳脫情緒框架的破局解：<em class="k">把車鑰匙交給老友，讓他載老太太去醫院，你自己留下來陪情人等車</em>——冷酷理性反而激發創意。</p></div></div>
+    </div>
+
+    <div class="sect" style="border-left-color:var(--amber);margin-top:8px">
+      <h3>⚖️ 良知是唯一的守護</h3>
+      <p>真正的「優質精神病態」不是縱容冷酷與施虐，而是在<em class="k">良知與高自我控制</em>的雙重守護下，靈活調校大膽與冷靜。完全切斷情緒共感雖能換取短期世俗成功，但長期代價是晚年的孤獨、空虛與生命意義的荒蕪——許多年老的精神病態者坦承陷入虛無的「死亡沉默」。把這些特質當<em class="k">情境性工具</em>，用完記得把旋鈕調回來。</p>
+    </div>
+  </section>
+
+</div>
+
+<div class="disclaimer"><div class="box">本頁為個人學習整理，內容改寫自凱文·達頓《非典型力量》及相關心理學研究（三元模型、組織精神病態）。精神病態為臨床人格建構，本頁為教育性質，非診斷或臨床建議。</div></div>
+<footer>非典型力量 · PSYCHOPATH STRENGTH · 功能性精神病態互動研究</footer>
+
+<script>
+  const CORAL='#F36573', CORALL='#FF8591', MUTE='#838E9F', INK='#C2CAD6', GRID='rgba(255,255,255,.07)', STEEL='#5B6b80';
+  const charts={};
+
+  /* ---------- M1 mixing desk ---------- */
+  const DIALS=[
+    {id:'ruth',nm:'無情',en:'Ruthlessness',def:'排除情感干擾以達成目標',lo:'過度同情、優柔寡斷、不必要的妥協',hi:'執行困難但必要的決策（如危機重組裁員）',val:35},
+    {id:'charm',nm:'魅力',en:'Charm',def:'建立人際吸引與說服他人',lo:'社交被動、難以引導他人或建立信任',hi:'磁吸效應、迅速贏得信任並引導他人',val:55},
+    {id:'focus',nm:'專注',en:'Focus',def:'聚焦當下、屏蔽情緒噪音',lo:'易受刺激與焦慮干擾而分心',hi:'情感隧道視覺，認知資源鎖定核心問題',val:60},
+    {id:'tough',nm:'堅毅',en:'Toughness',def:'面對打擊的心理復原力',lo:'遭挫易自責反芻、復原緩慢',hi:'無視阻礙、迅速把失敗外部化',val:50},
+    {id:'fear',nm:'無畏',en:'Fearlessness',def:'對風險與威脅的高度耐受',lo:'面對高壓與衝突產生焦慮逃避',hi:'把恐懼當心理遊戲、千鈞一髮敢決斷',val:45},
+    {id:'mind',nm:'活在當下',en:'Mindfulness',def:'鎖定此時此地、切斷時間焦慮',lo:'沉溺過去遺憾、過度擔憂未來',hi:'屏蔽時間干擾、進入專注行動流',val:50},
+    {id:'act',nm:'執行力',en:'Action',def:'把意圖迅速轉成行動',lo:'分析癱瘓、反覆權衡而拖延',hi:'目標明確後立即採取物理操作',val:55}
+  ];
+  const dialsEl=document.getElementById('dials');
+  DIALS.forEach(d=>{
+    const w=document.createElement('div');w.className='dial';
+    w.innerHTML=`<div class="dtop"><span class="nm"><b>${d.nm}</b><span>${d.en}</span></span><span class="v"><b id="v_${d.id}">${d.val}</b>%</span></div>
+      <input type="range" id="s_${d.id}" min="0" max="100" value="${d.val}">`;
+    dialsEl.appendChild(w);
+  });
+  document.getElementById('dtableBody').innerHTML=DIALS.map(d=>
+    `<tr><td>${d.nm}<br><span style="font-weight:400;color:var(--muted);font-size:11px">${d.en}</span></td>
+      <td style="color:var(--ink-2)">${d.def}</td><td class="lo">${d.lo}</td><td class="hi">${d.hi}</td></tr>`).join('');
+
+  function readDials(){const o={};DIALS.forEach(d=>o[d.id]=+document.getElementById('s_'+d.id).value);return o;}
+  function interpret(){
+    const d=readDials();
+    DIALS.forEach(x=>document.getElementById('v_'+x.id).textContent=d[x.id]);
+    const vals=Object.values(d), avg=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
+    document.getElementById('gaugeFill').style.width=avg+'%';
+    const scen=[];
+    if(d.ruth>=65&&d.focus>=65)scen.push('🔪 外科手術 / 危機重組：高無情＋高專注 → 情感隧道視覺，手不抖。');
+    if(d.charm>=65&&d.fear>=65)scen.push('🤝 商務談判 / 公開演說：高魅力＋高無畏 → 磁吸全場、敢開條件。');
+    if(d.tough>=65&&d.mind>=65)scen.push('🧗 高壓復原 / 極限挑戰：高堅毅＋活在當下 → 失敗外部化、快速重啟。');
+    if(d.act>=70&&d.fear>=60)scen.push('⚡ 危急決斷：高執行＋高無畏 → 千鈞一髮立刻行動。');
+    const v=document.getElementById('verdict');
+    let txt,cls;
+    if(avg>=85){cls='danger';txt='⚠️ 全旋鈕推到最大 ＝ 破壞性人格。毫無同理、極度衝動、無視規則——這是走向犯罪的「惡性精神病態」設定。';}
+    else if(avg<=28){cls='low';txt='🌫️ 旋鈕過低 ＝ 被情緒淹沒。過度同情、分析癱瘓、被恐懼與焦慮主導，優柔寡斷、難以推進。';}
+    else{cls='elite';txt='🎯 精準調校區。依情境彈性推高特定旋鈕、其餘維持自我控制——這就是「功能性精神病態」的精英狀態。';}
+    v.className='verdict '+cls; v.textContent=txt;
+    const se=document.getElementById('scen');
+    se.innerHTML = scen.length? scen.map(s=>`<div class="s">${s}</div>`).join('')
+      : '<div class="none">沒有任何一對旋鈕同時夠高——目前是「通用」設定，試著為某個情境推高兩三個關鍵旋鈕。</div>';
+  }
+  DIALS.forEach(d=>document.getElementById('s_'+d.id).addEventListener('input',interpret));
+  interpret();
+
+  /* ---------- M3 trolley ---------- */
+  const TROLL={
+    impersonal:'<b style="color:var(--coral-l)">無人身接觸情境</b><br>多數普通人與精神病態者的腦神經反應「相似」——兩者都會做出功利選擇，同意拉桿犧牲一人救五人。情緒腦此時不太介入。',
+    personal:'<b style="color:var(--coral-l)">具人身接觸情境</b><br>普通人負責情緒的腦區「劇烈激活」，產生強烈內疚與道德焦慮 → 拒絕動手。精神病態者的情緒腦仍保持平靜 → 毫不猶豫推人、換五人存活。差別不在邏輯，在情緒腦的開與關。'
+  };
+  function setTroll(k){
+    document.querySelectorAll('[data-troll]').forEach(b=>b.classList.toggle('on',b.dataset.troll===k));
+    document.getElementById('trollOut').innerHTML=TROLL[k];
+  }
+  document.querySelectorAll('[data-troll]').forEach(b=>b.addEventListener('click',()=>setTroll(b.dataset.troll)));
+  setTroll('impersonal');
+
+  /* ---------- M4 self-control mediator ---------- */
+  function mediator(){
+    const sc=+document.getElementById('scSlider').value;
+    document.getElementById('scVal').textContent=sc;
+    const o=document.getElementById('medOut');
+    if(sc>=60){o.className='med-out pro';o.innerHTML='<p class="t">🟢 親社會競爭力</p><p>高自我控制壓制了去抑制，「大膽」轉成強大魄力——進入外科、金融高層、特種部隊。亂局中挺身而出的領導力。</p>';}
+    else if(sc<=40){o.className='med-out anti';o.innerHTML='<p class="t">🔴 反社會失靈</p><p>自我控制匱乏（高去抑制），「大膽＋刻薄」直接導向青少年犯罪、暴力攻擊與社會功能的徹底失靈。</p>';}
+    else{o.className='med-out mid';o.innerHTML='<p class="t">🟡 過渡地帶</p><p>大膽特質尚未被穩定導向。再往上推自我控制 → 精英；往下掉 → 失控。這條線決定「成功」與「失敗」的精神病態。</p>';}
+  }
+  document.getElementById('scSlider').addEventListener('input',mediator);
+  mediator();
+
+  /* ---------- M5 seven wins ---------- */
+  const WINS=[
+    {nm:'儘管去做',en:'Just Do It',core:'不加思索地行動，排除對失敗後果的過度想像與拖延。',ex:'<b>任務剖析法</b>：把拖延的恐懼拆成無情感負擔的微小物理動作。<b>時間契約法</b>：設 30 分鐘無干擾時段，不求完美、只求持續推進。'},
+    {nm:'搞定它',en:'Nail It',core:'從成功經驗快速學習，集中精力在回報最大的有效行為。',ex:'<b>心像導航</b>：在腦中反覆演練任務圓滿完成的場景。<b>回報導向</b>：把注意力鎖定在完成後的滿足感。'},
+    {nm:'做你自己',en:'Be Your Own Person',core:'抱持堅定主體性，不因群體壓力隨波逐流。',ex:'<b>獨立性練習</b>：在會議中刻意提出異議或非主流觀點，練習承受短暫的社交孤立感。'},
+    {nm:'說服黑帶',en:'Persuasion Black Belt',core:'精準讀取社交線索，靈活重塑資訊框架引導他人。',ex:'<b>利益重構</b>：永遠以「對對方的實質好處」切入。<b>不協調法</b>：用突兀的幽默打破對方防禦。'},
+    {nm:'正面接受負評',en:'Take It on the Chin',core:'迅速把失敗與批評外部化，不留戀、不內耗。',ex:'<b>信念重構</b>：把否定反饋當成單純的數據輸入，把「我做得很差」轉成「這個方法在此情境需要調整」。'},
+    {nm:'活在當下',en:'Live in the Moment',core:'屏蔽對過去的悔恨與對未來的杞憂。',ex:'<b>感官錨定</b>：焦慮升起時，迅速把注意力拉回眼前的物理環境（桌面紋理、呼吸溫度），切斷時間性焦慮。'},
+    {nm:'情緒解耦',en:'Separating Emotion',core:'高壓決策時，主動切斷情緒網絡對行為的干預。',ex:'<b>第三人稱抽離</b>：想像自己在扮演一個角色，把物理行為（簡報、談判）與當下的緊張、憤怒徹底解耦。'}
+  ];
+  const winsEl=document.getElementById('wins');
+  WINS.forEach((w,i)=>{
+    const b=document.createElement('button');b.className='win'+(i===0?' on':'');b.dataset.i=i;
+    b.innerHTML=`<div class="wn">0${i+1}</div><h5>${w.nm}</h5>`;
+    b.addEventListener('click',()=>showWin(i));
+    winsEl.appendChild(b);
+  });
+  function showWin(i){
+    document.querySelectorAll('.win').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+    const w=WINS[i];
+    document.getElementById('winDetail').innerHTML=
+      `<div class="wl">${w.en}</div><h4>${w.nm}</h4><p class="core">${w.core}</p><div class="ex">${w.ex}</div>`;
+  }
+  showWin(0);
+
+  /* ---------- M2 EEG simulator ---------- */
+  let eegStarted=false, eegMode='psycho', eegT=0, eegCv, eegCtx;
+  function sizeEEG(){ if(!eegCv) return; eegCv.width=eegCv.clientWidth||800; eegCv.height=170; }
+  function initEEG(){
+    if(eegStarted) return; eegStarted=true;
+    eegCv=document.getElementById('eeg'); eegCtx=eegCv.getContext('2d');
+    sizeEEG(); window.addEventListener('resize',sizeEEG);
+    requestAnimationFrame(drawEEG);
+  }
+  function drawEEG(){
+    const c=eegCtx, w=eegCv.width, h=eegCv.height, mid=h/2;
+    c.clearRect(0,0,w,h);
+    c.strokeStyle='rgba(255,255,255,.045)'; c.lineWidth=1;
+    for(let x=0;x<w;x+=40){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke();}
+    for(let y=0;y<h;y+=34){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();}
+    const P = eegMode==='normal'
+      ? {freq:0.11, amp:h*0.15, jit:h*0.17, speed:0.42, col:'#E0A23C'}
+      : {freq:0.026, amp:h*0.18, jit:0, speed:0.085, col:CORAL};
+    eegT += P.speed;
+    c.strokeStyle=P.col; c.lineWidth=2.4; c.lineJoin='round';
+    c.shadowColor=P.col; c.shadowBlur=9;
+    c.beginPath();
+    for(let x=0;x<=w;x+=2){
+      const base=Math.sin((x*P.freq)+eegT);
+      const harm = eegMode==='normal'
+        ? Math.sin((x*P.freq*2.4)+eegT*1.7)*0.55
+        : Math.sin((x*P.freq*0.5)+eegT*0.4)*0.06;
+      const noise = eegMode==='normal' ? (Math.random()-0.5)*2*P.jit : 0;
+      const y=mid+(base+harm)*P.amp+noise;
+      x===0?c.moveTo(x,y):c.lineTo(x,y);
+    }
+    c.stroke(); c.shadowBlur=0;
+    requestAnimationFrame(drawEEG);
+  }
+  function setEEG(m){
+    eegMode=m;
+    document.querySelectorAll('[data-eeg]').forEach(b=>b.classList.toggle('on',b.dataset.eeg===m));
+    const band=document.getElementById('eegBand'), hr=document.getElementById('eegHr');
+    if(m==='normal'){band.textContent='β 腦波 13–30Hz · 高覺醒、警覺緊繃';hr.innerHTML='❤️ 118 bpm · 飆升';}
+    else{band.textContent='θ 腦波 4–7Hz · 低覺醒、清醒時大腦在沉睡';hr.innerHTML='🫀 56 bpm · 平靜';}
+  }
+  document.querySelectorAll('[data-eeg]').forEach(b=>b.addEventListener('click',()=>setEEG(b.dataset.eeg)));
+  setEEG('normal');
+
+  /* ---------- charts ---------- */
+  function baseOpts(extra){return Object.assign({responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{labels:{color:INK,font:{family:'Noto Sans TC',size:12.5},padding:14}}}},extra||{});}
+  function buildStress(){
+    new Chart(document.getElementById('chartStress'),{type:'bar',
+      data:{labels:['心跳加速','驚嚇反應','恐懼敏感','焦慮程度','θ腦波(平靜)'],
+        datasets:[
+          {label:'普通人',data:[85,88,90,82,30],backgroundColor:STEEL,borderRadius:6,barPercentage:.7},
+          {label:'精神病態者',data:[35,25,18,22,88],backgroundColor:CORAL,borderRadius:6,barPercentage:.7}
+        ]},
+      options:baseOpts({plugins:{legend:{position:'bottom',labels:{color:INK,font:{family:'Noto Sans TC',size:12.5},padding:14}}},
+        scales:{x:{ticks:{color:INK,font:{size:11.5}},grid:{display:false}},
+          y:{suggestedMax:100,ticks:{display:false},grid:{color:GRID}}}})});
+  }
+  function buildLexical(){
+    new Chart(document.getElementById('chartLexical'),{type:'bar',
+      data:{labels:['情感詞（癌症）','中性詞（碟子）'],
+        datasets:[
+          {label:'普通人',data:[300,460],backgroundColor:STEEL,borderRadius:6,barPercentage:.6},
+          {label:'精神病態者',data:[410,415],backgroundColor:CORAL,borderRadius:6,barPercentage:.6}
+        ]},
+      options:baseOpts({plugins:{legend:{position:'bottom',labels:{color:INK,font:{family:'Noto Sans TC',size:12.5},padding:14}},
+        tooltip:{callbacks:{label:c=>` ${c.dataset.label}：${c.parsed.y} ms（越低越快）`}}},
+        scales:{x:{ticks:{color:INK,font:{size:12}},grid:{display:false}},
+          y:{title:{display:true,text:'反應時間 (ms，越低越快)',color:MUTE,font:{size:11}},ticks:{color:MUTE},grid:{color:GRID}}}})});
+  }
+  function buildTri(){
+    new Chart(document.getElementById('chartTri'),{type:'bar',
+      data:{labels:['大膽 Boldness','去抑制 Disinhibition','刻薄 Meanness'],
+        datasets:[{label:'與成功 / 社經地位的相關',data:[0.52,-0.45,-0.5],
+          backgroundColor:[CORAL,STEEL,STEEL],borderRadius:6,barPercentage:.6}]},
+      options:baseOpts({indexAxis:'y',plugins:{legend:{display:false}},
+        scales:{x:{min:-0.7,max:0.7,grid:{color:GRID},ticks:{color:MUTE}},
+          y:{ticks:{color:INK,font:{size:13}},grid:{display:false}}}})});
+  }
+  const builders={chartStress:buildStress,chartLexical:buildLexical,chartTri:buildTri};
+  function ensure(id){if(charts[id]||!builders[id])return;builders[id]();charts[id]=true;}
+  function ensureTab(t){
+    if(t==='m2'){ensure('chartStress');ensure('chartLexical');initEEG();sizeEEG();}
+    if(t==='m4'){ensure('chartTri');}
+  }
+
+  /* ---------- tabs ---------- */
+  const tabs=document.querySelectorAll('.tab'), panels=document.querySelectorAll('.panel');
+  tabs.forEach(btn=>btn.addEventListener('click',()=>{
+    const t=btn.dataset.target;
+    tabs.forEach(i=>i.classList.toggle('active',i===btn));
+    panels.forEach(p=>p.classList.toggle('active',p.id===t));
+    ensureTab(t);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+</script>
+</body>
+</html>
